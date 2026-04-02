@@ -8,7 +8,7 @@ function UsersList() {
   useEffect(() => {
     async function getUsers() {
       try {
-        let res = await fetch("https://user-management-app-1-uyfs.onrender.com", {
+        let res = await fetch("http://localhost:8080/user-api/users", {
           method: "GET",
         });
 

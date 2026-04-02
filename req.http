@@ -1,0 +1,22 @@
+ ###create a user
+POST http://localhost:8080/user-api/users
+Content-Type: application/json
+
+{
+    "name":"nithin",
+    "email":"nit@gmail.com",
+    "dateOfBirth":"2000-09-12",
+    "mobileNumber":9390030496
+}
+
+### Read all Users
+GET http://localhost:8080/user-api/users
+
+### Read a User by ID
+GET http://localhost:8080/user-api/users/69a69425bfe2b730c3b21f32
+
+### Delete a User by ID
+DELETE http://localhost:80804000/user-api/users/69a69425bfe2b730c3b21f32
+
+### Activate User
+PATCH http://localhost:8080/user-api/users/69a69425bfe2b730c3b21f32

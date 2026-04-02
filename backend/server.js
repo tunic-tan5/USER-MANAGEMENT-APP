@@ -10,7 +10,9 @@ config();
 const app=exp()
 
 //add cors
-app.use(cors())
+app.use(cors({
+  origin:["http://localhost:5173"]
+}))
 
 //Add body Parser middleware
 app.use(exp.json())

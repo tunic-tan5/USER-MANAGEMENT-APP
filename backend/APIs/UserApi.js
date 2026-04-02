@@ -9,7 +9,7 @@ UserApp.post('/users',async(req,res)=>{
     //get new user
     const newUser=req.body
     //create user document
-    const newUserDocument= await new UserModel(newUser)
+    const newUserDocument= new UserModel(newUser)
     //save new user
     let user=await newUserDocument.save()
     //send res

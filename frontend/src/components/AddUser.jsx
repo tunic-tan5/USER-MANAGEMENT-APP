@@ -22,7 +22,7 @@ function AddUser() {
     setServerError("");
     // make HTTP POST req to create new user
     try {
-      let res = await fetch("https://user-management-app-1-uyfs.onrender.com", {
+      let res = await fetch("http://localhost:8080/user-api/users", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -83,7 +83,7 @@ function AddUser() {
           placeholder="Mobile number"
         />
          {errors.mobileNumber && <span className="text-red-500 text-xs mt-1 italic">{errors.mobileNumber.message}</span>}
-        <button type="submit" className="text-2xl bg-blue-300 text-lime-50 px-8 py-4">
+        <button type="submit" className="text-2xl bg-blue-500 text-lime-50 px-8 py-4 rounded-2xl">
           Add User
         </button>
       </form>
