@@ -10,9 +10,7 @@ config();
 const app=exp()
 
 //add cors
-app.use(cors({
-  origin:["http://localhost:5173"]
-}))
+app.use(cors())
 
 //Add body Parser middleware
 app.use(exp.json())
@@ -31,7 +29,7 @@ async function connectDb(params) {
         app.listen(port,()=>console.log('server started'))
     }
     catch(err){
-        console.log("Error in dataBase connection");
+        console.log("Error in dataBase connection",err.message);
     }
     
 }
