@@ -3,8 +3,8 @@ POST http://localhost:8080/user-api/users
 Content-Type: application/json
 
 {
-    "name":"nithin",
-    "email":"nit@gmail.com",
+    "name":"nhomu",
+    "email":"ghiii@gmail.com",
     "dateOfBirth":"2000-09-12",
     "mobileNumber":9390030496
 }
