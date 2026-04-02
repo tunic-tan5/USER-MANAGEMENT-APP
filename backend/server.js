@@ -15,23 +15,32 @@ app.use(cors())
 //Add body Parser middleware
 app.use(exp.json())
 
+app.get("/", (req, res) => {
+  res.send("Backend is running 🚀");
+});
+
+app.get("/test", (req, res) => {
+  res.json({ message: "API working ✅" });
+});
+
 //forward res to UserApi if Path starts with/user-api
 app.use('/user-api',UserApp)
 
 //connect to database
 
-async function connectDb(params) {
-    try{
-        await connect(process.env.DB_URL)
-        console.log("Connected To database")
-        //assign port number
-        const port=process.env.PORT
-        app.listen(port,()=>console.log('server started'))
+async function connectDb() {
+    try {
+        if (!process.env.DB_URL) {
+            throw new Error("DB_URL is missing from .env file");
+        }
+        await connect(process.env.DB_URL);
+        console.log("Connected To database");
+        
+        const port = process.env.PORT || 8080;
+        app.listen(port, () => console.log(`Server started on port ${port}`));
+    } catch (err) {
+        console.error("Database Connection Error Detail:", err.message); // This will tell you exactly WHY it failed
     }
-    catch(err){
-        console.log("Error in dataBase connection",err.message);
-    }
-    
 }
 connectDb()
 //add error handling middleware
